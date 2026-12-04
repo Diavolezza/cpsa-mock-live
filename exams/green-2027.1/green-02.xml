@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<categoryQuestion xmlns="https://www.isaqb.org/ns/exam/foundation/v1" id="GREEN-02" points="2">
+
+  <refersToLgs>
+    <lg curriculumVersion="2027.1" lg="2-2"/>
+  </refersToLgs>
+
+  <stem>
+    <text xml:lang="de">Eine Spedition betreibt einen Teil ihrer IT im eigenen Rechenzentrum und kauft den Strom dafür beim örtlichen Energieversorger. Ordnen Sie die folgenden Emissionen aus Sicht der Spedition dem Scope 2 oder dem Scope 3 des Greenhouse Gas Protocols zu.</text>
+    <text xml:lang="en">A freight company runs part of its IT in its own data center and buys the electricity for it from the local energy supplier. From the company's point of view, assign the following emissions to Scope 2 or Scope 3 of the Greenhouse Gas Protocol.</text>
+  </stem>
+
+  <categoryStatements>
+    <categories>
+      <category label="a">
+        <text xml:lang="de">Scope 2</text>
+        <text xml:lang="en">Scope 2</text>
+      </category>
+      <category label="b">
+        <text xml:lang="de">Scope 3</text>
+        <text xml:lang="en">Scope 3</text>
+      </category>
+    </categories>
+    <statements>
+      <statement correctCategory="b" identifier="A">
+        <text xml:lang="de">Betrieb des Logistiksystems auf virtuellen Maschinen bei einem Cloud-Anbieter</text>
+        <text xml:lang="en">Running the logistics system on virtual machines of a cloud provider</text>
+      </statement>
+      <statement correctCategory="b" identifier="B">
+        <text xml:lang="de">Chat-Assistent über die Modell-API eines Anbieters, abgerechnet pro Token</text>
+        <text xml:lang="en">A chat assistant using a provider's model API, billed per token</text>
+      </statement>
+      <statement correctCategory="a" identifier="C">
+        <text xml:lang="de">Coding Agent mit einem Open-Weights-Modell, das lokal auf den Notebooks der Entwickler:innen im Büro läuft</text>
+        <text xml:lang="en">A coding agent with an open-weights model that runs locally on the developers' notebooks in the office</text>
+      </statement>
+      <statement correctCategory="b" identifier="D">
+        <text xml:lang="de">Herstellung der GPUs dieses Servers</text>
+        <text xml:lang="en">Manufacturing of the GPUs of this server</text>
+      </statement>
+      <statement correctCategory="a" identifier="E">
+        <text xml:lang="de">Betrieb des GPU-Servers für die ETA-Prognose im eigenen Rechenzentrum</text>
+        <text xml:lang="en">Operating the GPU server for ETA prediction in the company's own data center</text>
+      </statement>
+    </statements>
+  </categoryStatements>
+
+  <explanation>
+    <text xml:lang="de">Scope 2 ist eingekaufter Strom für eigene Anlagen, auch für die eigenen Notebooks im Büro. Cloud-Hosting, Modell-APIs und die Herstellung von Hardware sind eingekaufte Leistungen und Güter und gehören zu Scope 3.</text>
+    <text xml:lang="en">Scope 2 is purchased electricity for the company's own equipment, including its own notebooks in the office. Cloud hosting, model APIs and the manufacturing of hardware are purchased services and goods and belong to Scope 3.</text>
+  </explanation>
+
+</categoryQuestion>

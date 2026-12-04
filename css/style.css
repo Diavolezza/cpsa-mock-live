@@ -126,6 +126,7 @@ table.ktable td.kcell.correct { background: var(--good-bg); }
 .status { margin-top: 16px; font-weight: 600; font-size: 1.1rem; }
 .status.ok { color: var(--good); }
 .status.missing { color: var(--bad); }
+.explanation { margin: 14px 0 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--sel); border-radius: 0 8px 8px 0; }
 .confirm { margin-top: 18px; padding: 14px; border-radius: 10px; background: #fff7e6; border: 1px solid #ecd48a; }
 .confirm p { margin: 0; }
 

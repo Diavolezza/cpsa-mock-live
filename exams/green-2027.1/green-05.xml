@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<categoryQuestion xmlns="https://www.isaqb.org/ns/exam/foundation/v1" id="GREEN-05" points="2">
+
+  <refersToLgs>
+    <lg curriculumVersion="2027.1" lg="5-4"/>
+    <lg curriculumVersion="2027.1" lg="6-5"/>
+  </refersToLgs>
+
+  <stem>
+    <text xml:lang="de">Ein Coding Agent hat eine Spring-Boot-Anwendung analysiert und Optimierungen vorgeschlagen. Das Team bewertet die Vorschläge. Welche der folgenden Einschätzungen treffen zu und welche nicht?</text>
+    <text xml:lang="en">A coding agent has analyzed a Spring Boot application and suggested optimizations. The team assesses the suggestions. Which of the following assessments are correct, and which are not?</text>
+  </stem>
+
+  <categoryStatements>
+    <categories>
+      <category label="a">
+        <text xml:lang="de">Trifft zu</text>
+        <text xml:lang="en">Correct</text>
+      </category>
+      <category label="b">
+        <text xml:lang="de">Trifft nicht zu</text>
+        <text xml:lang="en">Not correct</text>
+      </category>
+    </categories>
+    <statements>
+      <statement correctCategory="a" identifier="A">
+        <text xml:lang="de">Batching in einem Database Loader, der nur beim Start der Anwendung läuft, hat auf den Energiebedarf im Betrieb kaum Wirkung.</text>
+        <text xml:lang="en">Batching in a database loader that only runs when the application starts has hardly any effect on the energy demand during operation.</text>
+      </statement>
+      <statement correctCategory="b" identifier="B">
+        <text xml:lang="de">Ein zusätzlicher Index auf einer Spalte mit nur elf verschiedenen Werten lässt eine deutliche Senkung des Energiebedarfs der Abfragen erwarten.</text>
+        <text xml:lang="en">An additional index on a column with only eleven different values can be expected to reduce the energy demand of the queries significantly.</text>
+      </statement>
+      <statement correctCategory="b" identifier="C">
+        <text xml:lang="de">Eine Änderung gilt als Verbesserung, sobald der Mittelwert mehrerer Messungen sinkt, auch wenn der Unterschied kleiner ist als die Streuung der Messungen.</text>
+        <text xml:lang="en">A change counts as an improvement as soon as the mean of several measurements goes down, even if the difference is smaller than the spread of the measurements.</text>
+      </statement>
+      <statement correctCategory="a" identifier="D">
+        <text xml:lang="de">Auch wenn der Agent die Änderungen selbst umsetzt, entscheidet das Team, ob sie übernommen werden.</text>
+        <text xml:lang="en">Even if the agent implements the changes itself, the team decides whether they are accepted.</text>
+      </statement>
+      <statement correctCategory="a" identifier="E">
+        <text xml:lang="de">Club-Angaben per Join zu laden statt mit einer eigenen Abfrage pro Spieler:in lässt die größte Wirkung erwarten; belegt ist sie erst durch eine Messung.</text>
+        <text xml:lang="en">Loading club data with a join instead of a separate query per player can be expected to have the biggest effect; it is only proven by a measurement.</text>
+      </statement>
+    </statements>
+  </categoryStatements>
+
+  <explanation>
+    <text xml:lang="de">Bei nur elf verschiedenen Werten bringt ein Index kaum etwas, und Unterschiede innerhalb der Streuung sind nicht belastbar. Code, der nur beim Start läuft, ist für den Betrieb unerheblich; über die Übernahme der Änderungen entscheidet das Team.</text>
+    <text xml:lang="en">With only eleven different values, an index hardly helps, and differences within the spread of the measurements are not reliable. Code that only runs at start-up does not matter for operation; the team decides whether changes are accepted.</text>
+  </explanation>
+
+</categoryQuestion>

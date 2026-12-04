@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pickQuestion xmlns="https://www.isaqb.org/ns/exam/foundation/v1" id="GREEN-10" points="2">
+
+  <refersToLgs>
+    <lg curriculumVersion="2027.1" lg="9-5"/>
+  </refersToLgs>
+
+  <stem>
+    <text xml:lang="de">Ein Team aus acht Entwickler:innen nutzt Coding Agents ohne gemeinsame Regeln, meist mit dem größten Modell und Reasoning. Die Token-Kosten haben sich in einem Quartal verdreifacht. Welche VIER Regeln senken den Ressourcenverbrauch, ohne das Ergebnis zu verschlechtern?</text>
+    <text xml:lang="en">A team of eight developers uses coding agents without shared rules, mostly with the largest model and reasoning. Token costs have tripled within one quarter. Which FOUR rules reduce resource consumption without making the results worse?</text>
+  </stem>
+
+  <pickOptions>
+    <option correct="correct" identifier="A">
+      <text xml:lang="de">Vor jeder Änderung am Produktivcode eine kurze Spezifikation mit Fehlerfällen schreiben</text>
+      <text xml:lang="en">Writing a short specification with error cases before every change to production code</text>
+    </option>
+    <option distractor="distractor" identifier="B">
+      <text xml:lang="de">Den Token-Verbrauch pro Anfrage als zentrale Kennzahl festlegen und monatlich auswerten</text>
+      <text xml:lang="en">Defining token consumption per request as the key metric and evaluating it every month</text>
+    </option>
+    <option distractor="distractor" identifier="C">
+      <text xml:lang="de">Die vollständige Architekturdokumentation in die Projektanweisung kopieren, damit sie in jeder Sitzung verfügbar ist</text>
+      <text xml:lang="en">Copying the complete architecture documentation into the project instructions so that it is available in every session</text>
+    </option>
+    <option correct="correct" identifier="D">
+      <text xml:lang="de">Ein kleines Modell als Standard festlegen; ein großes Modell und Reasoning für Planung, Architekturfragen und schwierige Fehler</text>
+      <text xml:lang="en">Making a small model the default; a large model and reasoning for planning, architecture questions and difficult bugs</text>
+    </option>
+    <option correct="correct" identifier="E">
+      <text xml:lang="de">Die Projektanweisung auf Aufbau, Konventionen sowie Build- und Testbefehle beschränken und auf die Architekturdokumentation verweisen</text>
+      <text xml:lang="en">Limiting the project instructions to structure, conventions and build and test commands, and referring to the architecture documentation</text>
+    </option>
+    <option distractor="distractor" identifier="F">
+      <text xml:lang="de">Regeln, die Linter und Formatter prüfen, zusätzlich in die Projektanweisung aufnehmen, damit der Agent sie von Anfang an einhält</text>
+      <text xml:lang="en">Adding rules that linters and formatters check to the project instructions as well, so that the agent follows them from the start</text>
+    </option>
+    <option distractor="distractor" identifier="G">
+      <text xml:lang="de">In die Projektanweisung schreiben, dass Strom teuer ist, damit die Agenten sparsamer arbeiten</text>
+      <text xml:lang="en">Writing in the project instructions that electricity is expensive, so that the agents work more economically</text>
+    </option>
+    <option correct="correct" identifier="H">
+      <text xml:lang="de">Token und Kosten je erledigter Aufgabe verfolgen, einschließlich Nacharbeit und verworfener Ergebnisse</text>
+      <text xml:lang="en">Tracking tokens and costs per completed task, including rework and discarded results</text>
+    </option>
+  </pickOptions>
+
+  <explanation>
+    <text xml:lang="de">Wirksam sind ein kleines Standardmodell, eine schlanke Projektanweisung mit Verweis auf die Architekturdokumentation, kurze Spezifikationen und die Messung pro erledigter Aufgabe. Jede Zeile der Projektanweisung wird in jeder Sitzung mitgeladen, und Linter-Regeln prüft der Linter ohne Token.</text>
+    <text xml:lang="en">What works is a small default model, short project instructions that refer to the architecture documentation, short specifications and measuring per completed task. Every line of the project instructions is loaded in every session, and the linter checks its rules without using tokens.</text>
+  </explanation>
+
+</pickQuestion>

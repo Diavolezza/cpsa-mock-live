@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pickQuestion xmlns="https://www.isaqb.org/ns/exam/foundation/v1" id="GREEN-04" points="1">
+
+  <refersToLgs>
+    <lg curriculumVersion="2027.1" lg="4-5"/>
+  </refersToLgs>
+
+  <stem>
+    <text xml:lang="de">Zwei Entwickler:innen lösen dieselbe Aufgabe mit einem Coding Agent und liefern ein gleichwertiges Ergebnis. Sitzung A: großes Modell mit Reasoning, geschätzt 90 Wh für die KI-Nutzung, 4 Iterationen. Sitzung B: kleines Modell ohne Reasoning, geschätzt 10 Wh für die KI-Nutzung, 14 Iterationen. Nach jeder Iteration läuft die Pipeline mit Build und Tests, geschätzt je 30 Wh. Welche Aussage trifft zu?</text>
+    <text xml:lang="en">Two developers solve the same task with a coding agent and deliver results of equal value. Session A: large model with reasoning, an estimated 90 Wh for the AI usage, 4 iterations. Session B: small model without reasoning, an estimated 10 Wh for the AI usage, 14 iterations. After each iteration the pipeline with build and tests runs, an estimated 30 Wh each time. Which statement is correct?</text>
+  </stem>
+
+  <pickOptions>
+    <option correct="correct" identifier="A">
+      <text xml:lang="de">Pro erledigter Aufgabe ist Sitzung A sparsamer, weil die Pipeline-Läufe das Verhältnis umkehren.</text>
+      <text xml:lang="en">Per completed task, session A uses less energy because the pipeline runs reverse the ratio.</text>
+    </option>
+    <option distractor="distractor" identifier="B">
+      <text xml:lang="de">Sitzung B ist sparsamer, weil der Energiebedarf der KI-Nutzung etwa um den Faktor 9 niedriger ist.</text>
+      <text xml:lang="en">Session B uses less energy because the energy demand of the AI usage is lower by a factor of about 9.</text>
+    </option>
+    <option distractor="distractor" identifier="C">
+      <text xml:lang="de">Beide Sitzungen liegen etwa gleichauf, weil sich der Mehrverbrauch des großen Modells und die zusätzlichen Pipeline-Läufe ausgleichen.</text>
+      <text xml:lang="en">Both sessions are about equal because the extra consumption of the large model and the additional pipeline runs balance each other out.</text>
+    </option>
+    <option distractor="distractor" identifier="D">
+      <text xml:lang="de">Ein Vergleich der Sitzungen ist nur ohne die Pipeline-Läufe zulässig, weil diese nicht zum Ressourcenverbrauch der KI-Nutzung gehören.</text>
+      <text xml:lang="en">The sessions may only be compared without the pipeline runs, because these are not part of the resource consumption of the AI usage.</text>
+    </option>
+  </pickOptions>
+
+  <explanation>
+    <text xml:lang="de">Pro erledigter Aufgabe braucht A 90 Wh + 4 × 30 Wh = 210 Wh, B 10 Wh + 14 × 30 Wh = 430 Wh. Maßgeblich ist der Verbrauch pro erledigter Aufgabe einschließlich der Folgekosten, nicht der pro Anfrage.</text>
+    <text xml:lang="en">Per completed task, A needs 90 Wh + 4 × 30 Wh = 210 Wh and B needs 10 Wh + 14 × 30 Wh = 430 Wh. What counts is the consumption per completed task including follow-up costs, not per request.</text>
+  </explanation>
+
+</pickQuestion>

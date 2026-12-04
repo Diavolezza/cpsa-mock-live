@@ -24,8 +24,8 @@ Keine Frage geht unter 0. Bestanden ab 60 % der Punkte der gestellten (nicht üb
 - Statische Seiten (kein Build-Schritt), ausgeliefert über **GitHub Pages**: `index.html` (Teilnehmer), `trainer.html` (Trainer).
 - Gemeinsamer Zustand in der **Firebase Realtime Database** (kostenloser Spark-Tarif, bis 100 gleichzeitige Verbindungen). Zugriffsregeln: `database.rules.json`.
 - Anmeldung: Teilnehmende anonym (automatisch), Trainer mit **GitHub**.
-- Fragen: YAML-Dateien in `exams/`, verzeichnet in `exams/index.json`.
-- Bibliotheken liegen in `js/vendor/` (Firebase SDK 13.4.0 als ein Modul gebündelt, js-yaml, qrcode-generator).
+- Fragen: im XML-Format des iSAQB (eine Datei je Frage, siehe unten), verzeichnet in `exams/index.json`.
+- Bibliotheken liegen in `js/vendor/` (Firebase SDK 13.4.0 als ein Modul gebündelt, qrcode-generator).
 
 ### Daten in der Datenbank
 
@@ -39,9 +39,25 @@ trainers/{uid}, admins/{uid}, trainerRequests/{uid}
 
 Ein Teilnehmer kann nur die gerade offene Frage beantworten, nur einmal und nur, solange abgestimmt wird – das prüfen die Regeln auf dem Server.
 
-## Fragen ergänzen
+## Fragen und Kataloge
 
-Neue Datei in `exams/` anlegen (Format siehe Kopf von `exams/cpsa-f-mock-2026.2.yaml`) und in `exams/index.json` eintragen. `npm test` prüft alle Kataloge (genau eine richtige Antwort bei A, `pick` passt zur Zahl der richtigen Antworten bei P, beide Sprachen vorhanden, …). Die Anweisungszeile („Wählen Sie aus den folgenden fünf Antworten die drei …“) erzeugt die Anwendung selbst.
+Die Fragen liegen im XML-Format des iSAQB: <https://github.com/isaqb-org/foundation-exam-questions>, Schema `exam.rng`. Jede Frage ist eine eigene Datei:
+
+- `<pickQuestion>` – Auswahlfrage. Mit genau einer richtigen Option (`correct="correct"`) ist es eine A-Frage, mit mehreren eine P-Frage („wählen Sie n“, n = Zahl der richtigen Optionen).
+- `<categoryQuestion>` – K-Frage: Aussagen (`statement`) werden einer von zwei Kategorien zugeordnet (z. B. richtig/falsch). Das Schema erlaubt mehr Kategorien, die Anwendung zeigt zwei Spalten.
+- `<text xml:lang="de">` und `<text xml:lang="en">` je Text; weitere Sprachen stören nicht.
+- `<refersToLgs>` nennt die Lernziele, `<explanation>` eine kurze Begründung. Die Begründung erscheint nach der Auflösung bei Trainer und Teilnehmenden.
+
+`exams/index.json` verzeichnet die Kataloge:
+
+```json
+{ "id": "green-beispielfragen-2027.1", "title": { "de": "…", "en": "…" }, "source": { "de": "…", "en": "…" },
+  "base": "green-2027.1/", "files": ["green-01.xml", "…"] }
+```
+
+`base` ist ein Ordner unter `exams/` oder eine URL. Die offizielle CPSA-F-Beispielprüfung lädt die Anwendung direkt aus dem iSAQB-Repository, festgelegt auf einen Release-Tag (`…/foundation-exam-questions/mock-2026.2/mock/questions/`). Für eine neue Version der Beispielprüfung genügt es, Tag, Titel und Dateiliste anzupassen. `aliases` nennt frühere Namen eines Katalogs, damit ältere Sitzungen ihn wiederfinden.
+
+`npm test` prüft alle Kataloge (genau eine richtige Antwort bei A, beide Sprachen vorhanden, Kategorien passen, …), `npm run test:schema` die eigenen XML-Dateien gegen `exam.rng` (braucht `xmllint`). Die Anweisungszeile („Wählen Sie aus den folgenden fünf Antworten die drei …“) erzeugt die Anwendung selbst.
 
 ## Einrichtung (einmalig)
 
@@ -82,13 +98,16 @@ Repository → **Settings → Pages** → Source **Deploy from a branch**, Branc
 
 ```bash
 npm install
-npm test             # Bewertung und Fragenkataloge
+npm test             # Bewertung und Fragenkataloge (lädt die Beispielprüfung von GitHub)
+npm run test:schema  # eigene XML-Dateien gegen das iSAQB-Schema
 npm run test:rules   # Zugriffsregeln gegen den Firebase-Emulator (braucht Java)
 npm run serve        # http://localhost:8000/trainer.html?demo=1
 ```
 
-Mit `?emu=1` verbindet sich die Seite mit lokalen Firebase-Emulatoren (`npx firebase emulators:start --project demo-cpsaf`). Die GitHub Action `Tests` führt beide Testsätze bei jedem Push aus.
+Mit `?emu=1` verbindet sich die Seite mit lokalen Firebase-Emulatoren (`npx firebase emulators:start --project demo-cpsaf`). Die GitHub Action `Tests` führt alle Testsätze bei jedem Push aus.
 
 ## Quelle
 
-Fragen und Lösungen: **International Software Architecture Qualification Board e. V. (iSAQB® e. V.)**, Beispielprüfung CPSA-F®, Version 2026.2. Laut iSAQB darf die Beispielprüfung unter Angabe des iSAQB als Quelle und Copyright-Inhaber in Schulungen eingesetzt, zur Prüfungsvorbereitung genutzt und unentgeltlich weitergegeben werden; der Einsatz in echten Prüfungen ist untersagt. In der englischen Fassung wurden vier offensichtliche Abweichungen zur deutschen Fassung korrigiert (Fragen 1, 9, 25, 37).
+Fragen und Lösungen: **International Software Architecture Qualification Board e. V. (iSAQB® e. V.)**, Beispielprüfung CPSA-F®, Version 2026.2. Laut iSAQB darf die Beispielprüfung unter Angabe des iSAQB als Quelle und Copyright-Inhaber in Schulungen eingesetzt, zur Prüfungsvorbereitung genutzt und unentgeltlich weitergegeben werden; der Einsatz in echten Prüfungen ist untersagt. Die Anwendung zeigt die Fragen unverändert aus dem iSAQB-Repository; Korrekturen gehören dorthin.
+
+GREEN-Beispielfragen (`exams/green-2027.1/`): Entwurf zum Advanced-Level-Modul GREEN, Release 2027.1, nicht vom iSAQB freigegeben.

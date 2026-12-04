@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<categoryQuestion xmlns="https://www.isaqb.org/ns/exam/foundation/v1" id="GREEN-06" points="2">
+
+  <refersToLgs>
+    <lg curriculumVersion="2027.1" lg="6-1"/>
+    <lg curriculumVersion="2027.1" lg="6-2"/>
+  </refersToLgs>
+
+  <stem>
+    <text xml:lang="de">Welche der folgenden Aussagen zur Energieeffizienz von Architekturstilen und Kommunikation sind richtig und welche falsch?</text>
+    <text xml:lang="en">Which of the following statements about the energy efficiency of architecture styles and communication are true, and which are false?</text>
+  </stem>
+
+  <categoryStatements>
+    <categories>
+      <category label="a">
+        <text xml:lang="de">Richtig</text>
+        <text xml:lang="en">True</text>
+      </category>
+      <category label="b">
+        <text xml:lang="de">Falsch</text>
+        <text xml:lang="en">False</text>
+      </category>
+    </categories>
+    <statements>
+      <statement correctCategory="a" identifier="A">
+        <text xml:lang="de">Solange einzelne Module keine unterschiedlichen Skalierungsanforderungen haben, braucht ein modularer Monolith für dasselbe Nutzungsszenario typischerweise weniger Energie als eine Microservices-Variante.</text>
+        <text xml:lang="en">As long as single modules do not have different scaling requirements, a modular monolith typically needs less energy for the same usage scenario than a microservices variant.</text>
+      </statement>
+      <statement correctCategory="b" identifier="B">
+        <text xml:lang="de">Synchrone Kommunikation braucht im Leerlauf weniger Ressourcen als asynchrone, weil keine Event-Queue betrieben werden muss.</text>
+        <text xml:lang="en">Synchronous communication needs fewer resources when idle than asynchronous communication, because no event queue has to be run.</text>
+      </statement>
+      <statement correctCategory="a" identifier="C">
+        <text xml:lang="de">Binäre Formate wie Protobuf brauchen für Serialisierung und Deserialisierung typischerweise weniger Zeit als JSON, setzen aber ein vorab definiertes Schema voraus.</text>
+        <text xml:lang="en">Binary formats like Protobuf typically need less time for serialization and deserialization than JSON, but they need a schema that is defined in advance.</text>
+      </statement>
+      <statement correctCategory="a" identifier="D">
+        <text xml:lang="de">Bei vielen Ressourcen über ein instabiles Mobilfunknetz ist HTTP/3 tendenziell energieeffizienter als HTTP/2; bei großen Einzeldateien in schnellen Netzen ist es eher umgekehrt.</text>
+        <text xml:lang="en">For many resources over an unstable mobile network, HTTP/3 tends to be more energy-efficient than HTTP/2; for large single files in fast networks it is rather the other way round.</text>
+      </statement>
+      <statement correctCategory="b" identifier="E">
+        <text xml:lang="de">Die Mappings zwischen den Schichten einer Clean Architecture kosten so viel Energie, dass sich Wartbarkeit und Energieeffizienz in der Regel ausschließen.</text>
+        <text xml:lang="en">The mappings between the layers of a clean architecture cost so much energy that maintainability and energy efficiency usually exclude each other.</text>
+      </statement>
+    </statements>
+  </categoryStatements>
+
+  <explanation>
+    <text xml:lang="de">Kommunikation über Prozessgrenzen kostet Energie, deshalb ist ein Modulith ohne unterschiedliche Skalierungsanforderungen meist sparsamer. Synchrone Kommunikation hält Threads und Services auch im Leerlauf belegt; Messungen zeigen, dass sich Clean Architecture und Energieeffizienz nicht ausschließen.</text>
+    <text xml:lang="en">Communication across process boundaries costs energy, so a modulith without different scaling requirements usually needs less. Synchronous communication keeps threads and services busy even when idle; measurements show that clean architecture and energy efficiency do not exclude each other.</text>
+  </explanation>
+
+</categoryQuestion>

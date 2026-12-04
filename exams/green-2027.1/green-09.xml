@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pickQuestion xmlns="https://www.isaqb.org/ns/exam/foundation/v1" id="GREEN-09" points="2">
+
+  <refersToLgs>
+    <lg curriculumVersion="2027.1" lg="8-2"/>
+    <lg curriculumVersion="2027.1" lg="8-4"/>
+  </refersToLgs>
+
+  <stem>
+    <text xml:lang="de">Der Chat-Assistent einer Spedition schickt heute jede Anfrage an ein großes Sprachmodell mit Reasoning. Als Kontext erhält das Modell jedes Mal die gesamte Sendungshistorie der Kund:in und die vollständigen Lieferbedingungen (40 Seiten). 60 % der Anfragen betreffen den Status einer Sendung, 15 % die Lieferbedingungen, 5 % sind Beschwerden mit mehreren Anliegen. Welche VIER Maßnahmen senken den Energiebedarf, ohne die Antwortqualität zu gefährden?</text>
+    <text xml:lang="en">Today, the chat assistant of a freight company sends every request to a large language model with reasoning. Each time, the model gets the complete shipment history of the customer and the full delivery terms (40 pages) as context. 60 % of the requests are about the status of a shipment, 15 % about the delivery terms, 5 % are complaints with several issues. Which FOUR measures reduce the energy demand without putting the answer quality at risk?</text>
+  </stem>
+
+  <pickOptions>
+    <option distractor="distractor" identifier="A">
+      <text xml:lang="de">Einen semantischen Cache für Fragen zu den Lieferbedingungen ohne Invalidierung einsetzen, damit möglichst viele Antworten aus dem Cache kommen</text>
+      <text xml:lang="en">Using a semantic cache without invalidation for questions about the delivery terms, so that as many answers as possible come from the cache</text>
+    </option>
+    <option correct="correct" identifier="B">
+      <text xml:lang="de">Den Kontext auf die Sendung beschränken, um die es in der Anfrage geht</text>
+      <text xml:lang="en">Limiting the context to the shipment the request is about</text>
+    </option>
+    <option distractor="distractor" identifier="C">
+      <text xml:lang="de">Die Lieferbedingungen per Fine-Tuning in das Modell übernehmen und das Modell bei jeder Änderung der Lieferbedingungen neu trainieren</text>
+      <text xml:lang="en">Adding the delivery terms to the model by fine-tuning and retraining the model whenever the delivery terms change</text>
+    </option>
+    <option correct="correct" identifier="D">
+      <text xml:lang="de">Statusanfragen über Erkennung der Sendungsnummer und die Tracking-Daten beantworten, ohne Sprachmodell</text>
+      <text xml:lang="en">Answering status requests by detecting the shipment number and using the tracking data, without a language model</text>
+    </option>
+    <option correct="correct" identifier="E">
+      <text xml:lang="de">Reasoning nur zuschalten, wenn eine Nachricht mehrere Anliegen enthält</text>
+      <text xml:lang="en">Switching on reasoning only when a message contains several issues</text>
+    </option>
+    <option distractor="distractor" identifier="F">
+      <text xml:lang="de">Beim großen Modell mit Reasoning bleiben, weil weniger Rückfragen insgesamt weniger Anfragen bedeuten</text>
+      <text xml:lang="en">Staying with the large model with reasoning, because fewer follow-up questions mean fewer requests overall</text>
+    </option>
+    <option correct="correct" identifier="G">
+      <text xml:lang="de">Für Fragen zu den Lieferbedingungen nur die passenden Abschnitte per Retrieval-Augmented Generation abrufen</text>
+      <text xml:lang="en">For questions about the delivery terms, retrieving only the matching sections with retrieval-augmented generation</text>
+    </option>
+  </pickOptions>
+
+  <explanation>
+    <text xml:lang="de">Der größte Hebel ist, Statusanfragen ganz ohne Sprachmodell zu beantworten; dazu kommen ein kleinerer Kontext (nur die betroffene Sendung, RAG) und Reasoning nur bei Bedarf. Ein Cache ohne Invalidierung liefert veraltete Antworten, und Fine-Tuning bei jeder Änderung kostet mehr, als es spart.</text>
+    <text xml:lang="en">The biggest lever is answering status requests without any language model; a smaller context (only the shipment concerned, RAG) and reasoning only when needed add to this. A cache without invalidation returns outdated answers, and fine-tuning after every change costs more than it saves.</text>
+  </explanation>
+
+</pickQuestion>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pickQuestion xmlns="https://www.isaqb.org/ns/exam/foundation/v1" id="GREEN-01" points="1">
+
+  <refersToLgs>
+    <lg curriculumVersion="2027.1" lg="2-1"/>
+  </refersToLgs>
+
+  <stem>
+    <text xml:lang="de">Welche Aussage zu Angaben über den Energieverbrauch von KI-Modellen mit allgemeinem Verwendungszweck (GPAI) nach dem EU AI Act trifft zu?</text>
+    <text xml:lang="en">Which statement about information on the energy consumption of general-purpose AI models (GPAI) under the EU AI Act is correct?</text>
+  </stem>
+
+  <pickOptions>
+    <option distractor="distractor" identifier="A">
+      <text xml:lang="de">Anbieter müssen den Energieverbrauch jeder einzelnen Anfrage in der API-Antwort an die Nutzer:innen mitliefern.</text>
+      <text xml:lang="en">Providers must include the energy consumption of each single request in the API response to the users.</text>
+    </option>
+    <option distractor="distractor" identifier="B">
+      <text xml:lang="de">Anbieter müssen Angaben zum Energieverbrauch nur für KI-Systeme mit hohem Risiko machen, nicht für GPAI-Modelle.</text>
+      <text xml:lang="en">Providers must give information on energy consumption only for high-risk AI systems, not for GPAI models.</text>
+    </option>
+    <option correct="correct" identifier="C">
+      <text xml:lang="de">Anbieter müssen den bekannten oder geschätzten Energieverbrauch des Modells dokumentieren; an Nutzer:innen weitergeben müssen sie ihn nicht.</text>
+      <text xml:lang="en">Providers must document the known or estimated energy consumption of the model; they do not have to pass it on to users.</text>
+    </option>
+    <option distractor="distractor" identifier="D">
+      <text xml:lang="de">Anbieter müssen nachgelagerten Anbietern den Energieverbrauch des Modells mitteilen, damit diese ihn in ihre Scope-3-Bilanz übernehmen können.</text>
+      <text xml:lang="en">Providers must tell downstream providers the energy consumption of the model so that they can include it in their Scope 3 accounting.</text>
+    </option>
+  </pickOptions>
+
+  <explanation>
+    <text xml:lang="de">Der bekannte oder geschätzte Energieverbrauch gehört nach Anhang XI zur technischen Dokumentation für das KI-Büro und die Behörden. Die Informationen für nachgelagerte Anbieter (Anhang XII) enthalten ihn nicht, und Angaben pro Anfrage verlangt der AI Act nicht.</text>
+    <text xml:lang="en">According to Annex XI, the known or estimated energy consumption is part of the technical documentation for the AI Office and the authorities. The information for downstream providers (Annex XII) does not include it, and the AI Act does not require figures per request.</text>
+  </explanation>
+
+</pickQuestion>

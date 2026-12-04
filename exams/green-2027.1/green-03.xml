@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<categoryQuestion xmlns="https://www.isaqb.org/ns/exam/foundation/v1" id="GREEN-03" points="2">
+
+  <refersToLgs>
+    <lg curriculumVersion="2027.1" lg="3-1"/>
+  </refersToLgs>
+
+  <stem>
+    <text xml:lang="de">Für das Logistiksystem einer Spedition (8.000 Tracking-Abfragen pro Stunde zur Spitzenzeit, 200 LKW, ein Chat-Assistent) werden Qualitätsszenarien zur Energieeffizienz gesammelt. Welche der folgenden Formulierungen sind als Qualitätsszenario geeignet und welche nicht?</text>
+    <text xml:lang="en">For the logistics system of a freight company (8,000 tracking requests per hour at peak time, 200 trucks, a chat assistant), quality scenarios for energy efficiency are collected. Which of the following statements are suitable as a quality scenario, and which are not?</text>
+  </stem>
+
+  <categoryStatements>
+    <categories>
+      <category label="a">
+        <text xml:lang="de">Geeignet</text>
+        <text xml:lang="en">Suitable</text>
+      </category>
+      <category label="b">
+        <text xml:lang="de">Nicht geeignet</text>
+        <text xml:lang="en">Not suitable</text>
+      </category>
+    </categories>
+    <statements>
+      <statement correctCategory="b" identifier="A">
+        <text xml:lang="de">Tracking-Abfragen werden aus einem Cache beantwortet, dessen Einträge 5 Minuten gültig sind.</text>
+        <text xml:lang="en">Tracking requests are answered from a cache whose entries are valid for 5 minutes.</text>
+      </statement>
+      <statement correctCategory="a" identifier="B">
+        <text xml:lang="de">Eine Statusanfrage an den Chat-Assistenten verbraucht im Normalbetrieb im Mittel höchstens 2.000 Token (Eingabe und Ausgabe), ausgewertet über eine feste Testmenge typischer Anfragen.</text>
+        <text xml:lang="en">In normal operation, a status request to the chat assistant uses on average at most 2,000 tokens (input and output), evaluated with a fixed test set of typical requests.</text>
+      </statement>
+      <statement correctCategory="a" identifier="C">
+        <text xml:lang="de">Die tägliche Routenberechnung startet im Zeitfenster mit der niedrigsten prognostizierten CO₂-Intensität zwischen 20 und 3 Uhr und ist an mindestens 99 % der Tage bis 5 Uhr fertig.</text>
+        <text xml:lang="en">The daily route calculation starts in the time slot with the lowest forecast carbon intensity between 8 pm and 3 am and is finished by 5 am on at least 99 % of the days.</text>
+      </statement>
+      <statement correctCategory="b" identifier="D">
+        <text xml:lang="de">Der Chat-Assistent beantwortet Anfragen bei gleichbleibender Antwortqualität so energieeffizient wie möglich.</text>
+        <text xml:lang="en">The chat assistant answers requests as energy-efficiently as possible while keeping the answer quality.</text>
+      </statement>
+      <statement correctCategory="a" identifier="E">
+        <text xml:lang="de">Zur Spitzenzeit mit 8.000 Tracking-Abfragen pro Stunde ruft das System den GPS-Provider höchstens einmal pro LKW alle 5 Minuten auf, unabhängig von der Zahl der Abfragen.</text>
+        <text xml:lang="en">At peak time with 8,000 tracking requests per hour, the system calls the GPS provider at most once per truck every 5 minutes, independent of the number of requests.</text>
+      </statement>
+    </statements>
+  </categoryStatements>
+
+  <explanation>
+    <text xml:lang="de">Ein Qualitätsszenario braucht Stimulus, Umgebung und eine messbare Reaktion. „So energieeffizient wie möglich“ ist nicht messbar, und ein Cache mit fester Gültigkeit ist eine Lösungsentscheidung, keine Anforderung.</text>
+    <text xml:lang="en">A quality scenario needs a stimulus, an environment and a measurable response. “As energy-efficiently as possible” cannot be measured, and a cache with a fixed validity is a design decision, not a requirement.</text>
+  </explanation>
+
+</categoryQuestion>
