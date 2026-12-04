@@ -18,6 +18,10 @@ jobs:
       - run: npm ci
       - name: Scoring and question catalogues
         run: npm test
+      - name: Question files against the iSAQB schema (exam.rng)
+        run: |
+          sudo apt-get install -y -qq libxml2-utils
+          npm run test:schema
       - name: Security rules (Firebase emulator)
         run: npm run test:rules
       - name: Install Chromium for the end-to-end test

@@ -1,10 +1,84 @@
 [
   {
-    "file": "cpsa-f-mock-2026.2.yaml",
-    "title": { "de": "iSAQB CPSA-F Beispielprüfung 2026.2", "en": "iSAQB CPSA-F Mock Exam 2026.2" }
+    "id": "cpsa-f-mock-2026.2",
+    "aliases": [
+      "cpsa-f-mock-2026.2.yaml"
+    ],
+    "title": {
+      "de": "iSAQB CPSA-F Beispielprüfung 2026.2",
+      "en": "iSAQB CPSA-F Mock Exam 2026.2"
+    },
+    "source": {
+      "de": "Quelle und Copyright: International Software Architecture Qualification Board e. V. (iSAQB® e. V.), Beispielprüfung CPSA-F®, Version 2026.2. Nur zur Prüfungsvorbereitung, nicht für echte Prüfungen.",
+      "en": "Source and copyright: International Software Architecture Qualification Board e. V. (iSAQB® e. V.), CPSA-F® Mock Exam, version 2026.2. For exam preparation only, not for real examinations."
+    },
+    "base": "https://raw.githubusercontent.com/isaqb-org/foundation-exam-questions/mock-2026.2/mock/questions/",
+    "files": [
+      "mock-01.xml",
+      "mock-02.xml",
+      "mock-03.xml",
+      "mock-04.xml",
+      "mock-05.xml",
+      "mock-06.xml",
+      "mock-07.xml",
+      "mock-08.xml",
+      "mock-09.xml",
+      "mock-10.xml",
+      "mock-11.xml",
+      "mock-12.xml",
+      "mock-13.xml",
+      "mock-14.xml",
+      "mock-15.xml",
+      "mock-17.xml",
+      "mock-18.xml",
+      "mock-19.xml",
+      "mock-20.xml",
+      "mock-21.xml",
+      "mock-22.xml",
+      "mock-23.xml",
+      "mock-24.xml",
+      "mock-25.xml",
+      "mock-26.xml",
+      "mock-27.xml",
+      "mock-28.xml",
+      "mock-29.xml",
+      "mock-30.xml",
+      "mock-31.xml",
+      "mock-32.xml",
+      "mock-33.xml",
+      "mock-34.xml",
+      "mock-35.xml",
+      "mock-36.xml",
+      "mock-37.xml",
+      "mock-38.xml",
+      "mock-39.xml"
+    ]
   },
   {
-    "file": "green-beispielfragen-2027.1.yaml",
-    "title": { "de": "iSAQB GREEN Beispielfragen 2027.1", "en": "iSAQB GREEN Sample Questions 2027.1" }
+    "id": "green-beispielfragen-2027.1",
+    "aliases": [
+      "green-beispielfragen-2027.1.yaml"
+    ],
+    "title": {
+      "de": "iSAQB GREEN Beispielfragen 2027.1",
+      "en": "iSAQB GREEN Sample Questions 2027.1"
+    },
+    "source": {
+      "de": "Entwurf: Beispielfragen zum Advanced-Level-Modul GREEN „Green Software mit ressourceneffizienter KI“, Release 2027.1. Nicht vom iSAQB freigegeben, nur zur Übung.",
+      "en": "Draft: sample questions for the Advanced Level module GREEN “Green Software with Resource-Efficient AI”, release 2027.1. Not approved by iSAQB, for practice only."
+    },
+    "base": "green-2027.1/",
+    "files": [
+      "green-01.xml",
+      "green-02.xml",
+      "green-03.xml",
+      "green-04.xml",
+      "green-05.xml",
+      "green-06.xml",
+      "green-07.xml",
+      "green-08.xml",
+      "green-09.xml",
+      "green-10.xml"
+    ]
   }
 ]

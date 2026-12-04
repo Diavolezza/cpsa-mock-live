@@ -1,11 +1,11 @@
 // Trainer view (trainer.html).
 import { openAuth, isDemo, keepParams } from './backend.js';
 import { makeStore, qkey, askedIndices } from './store.js';
-import { loadIndex, loadCatalog } from './catalog.js';
+import { loadIndex, loadCatalog, findEntry } from './catalog.js';
 import { t, browserLang, fmt } from './i18n.js';
 import { scoreQuestion, decodeAnswer } from './scoring.js';
 import { PASS_PERCENT, ADMIN_CONTACT } from './config.js';
-import { h, questionHeader, questionText, questionBody, answerStats, meter, fitToScreen } from './render.js';
+import { h, questionHeader, questionText, questionBody, answerStats, meter, fitToScreen, explanation } from './render.js';
 import qrcode from './vendor/qrcode.mjs';
 
 const app = document.getElementById('app');
@@ -88,7 +88,7 @@ function route() {
 async function dashboard() {
   const L = t(uiLang);
   const index = await loadIndex();
-  const catSel = h('select#cat', index.map((c) => h('option', { value: c.file }, c.title[uiLang])));
+  const catSel = h('select#cat', index.map((c) => h('option', { value: c.id }, c.title[uiLang])));
   const langSel = h('select#lang', h('option', { value: 'de' }, 'Deutsch'), h('option', { value: 'en' }, 'English'));
   const shuffleBox = h('input#shuffle', { type: 'checkbox' });
   const list = h('div.sessions', h('p', '…'));
@@ -122,7 +122,7 @@ async function dashboard() {
   list.replaceChildren(sessions.length ? h('table.list',
     h('tbody', sessions.map((s) => h('tr',
       h('td.mono', s.code),
-      h('td', index.find((c) => c.file === s.catalog)?.title[uiLang] || s.catalog),
+      h('td', findEntry(index, s.catalog)?.title[uiLang] || s.catalog),
       h('td', s.lang.toUpperCase() + (s.order ? ` · ${L.shuffled}` : '')),
       h('td', s.createdAt ? new Date(s.createdAt).toLocaleString(uiLang) : ''),
       h('td', L.phase[s.state?.phase] || ''),
@@ -202,7 +202,7 @@ async function allSessions(box, index, names) {
     sessions.length ? h('table.list', h('tbody', sessions.map((s) => h('tr',
       h('td.mono', s.code),
       h('td', ownerName(s.owner)),
-      h('td', index.find((c) => c.file === s.catalog)?.title[uiLang] || s.catalog),
+      h('td', findEntry(index, s.catalog)?.title[uiLang] || s.catalog),
       h('td', s.lang.toUpperCase()),
       h('td', s.createdAt ? new Date(s.createdAt).toLocaleString(uiLang) : ''),
       h('td', L.phase[s.state?.phase] || ''),
@@ -327,6 +327,7 @@ async function sessionView(code) {
     } else if (phase === 'revealed') {
       const stats = answerStats(q, given);
       card.append(questionBody(q, lang, 'stats', { stats }));
+      card.append(explanation(q, lang));
       card.append(h('div.counterline', h('span.counter', L.votes(stats.n)), stats.n ? null : h('span.small', L.noVotes)));
       card.append(h('div.actions',
         btn(last ? L.toResults : L.next, actions.next, '.primary'),

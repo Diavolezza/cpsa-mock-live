@@ -25,13 +25,13 @@ beforeEach(async () => {
     await set(ref(ctx.database(), '/'), {
       admins: { boss: true },
       trainers: { boss: { name: 'Boss', login: 'boss' }, trainer: { name: 'T', login: 't' } },
-      sessions: { [CODE]: { owner: 'trainer', catalog: 'x.yaml', lang: 'de', createdAt: 1, state: { phase: 'answering', index: 2, qkey: 'q2' } } },
+      sessions: { [CODE]: { owner: 'trainer', catalog: 'x', lang: 'de', createdAt: 1, state: { phase: 'answering', index: 2, qkey: 'q2' } } },
     });
   });
 });
 
 test('trainer creates a session, a stranger cannot', async () => {
-  const s = { owner: 'trainer', catalog: 'x.yaml', lang: 'de', createdAt: 1, state: { phase: 'lobby', index: 0, qkey: 'q0' } };
+  const s = { owner: 'trainer', catalog: 'x', lang: 'de', createdAt: 1, state: { phase: 'lobby', index: 0, qkey: 'q0' } };
   await assertSucceeds(set(ref(db('trainer', github), 'sessions/NEW01'), s));
   await assertFails(set(ref(db('stranger', github), 'sessions/NEW02'), { ...s, owner: 'stranger' }));
   await assertFails(set(ref(db('trainer', github), 'sessions/NEW03'), { ...s, owner: 'boss' }));

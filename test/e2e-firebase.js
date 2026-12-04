@@ -11,7 +11,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const PORT = 8765;
 const DB = 'http://127.0.0.1:9000';
 const NS = 'demo-cpsaf-default-rtdb';
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.yaml': 'text/yaml' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.xml': 'application/xml' };
 
 const server = createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -105,6 +105,7 @@ try {
   await tr.waitForSelector('.bar');
   assert.match(await ps[0].innerText('.status'), /1 of 1/);
   assert.match(await ps[1].innerText('.status'), /0 of 1/);
+  assert.match(await ps[0].innerText('.explanation'), /^Explanation:/);
   step('question 1 scored');
 
   // a late answer is refused by the rules

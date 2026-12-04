@@ -5,7 +5,7 @@ import { loadCatalog } from './catalog.js';
 import { t, browserLang, fmt } from './i18n.js';
 import { scoreQuestion, encodeAnswer, decodeAnswer } from './scoring.js';
 import { PASS_PERCENT } from './config.js';
-import { h, questionHeader, questionText, questionBody, legend } from './render.js';
+import { h, questionHeader, questionText, questionBody, legend, explanation } from './render.js';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -146,6 +146,7 @@ async function main() {
       card.append(submitted
         ? h('p.status.score', L.yourPoints(scoreQuestion(q, submitted), q.points))
         : h('p.status.missing', L.notSubmitted));
+      card.append(explanation(q, lang));
       card.append(h('p.small', L.waitNext));
     }
     show(demoBanner(), top, card, footer);
@@ -179,6 +180,7 @@ async function main() {
         ),
         questionText(q, lang),
         questionBody(q, lang, 'result', { mine: ans }),
+        explanation(q, lang),
       );
     });
 

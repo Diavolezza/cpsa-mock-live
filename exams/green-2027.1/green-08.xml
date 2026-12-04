@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pickQuestion xmlns="https://www.isaqb.org/ns/exam/foundation/v1" id="GREEN-08" points="1">
+
+  <refersToLgs>
+    <lg curriculumVersion="2027.1" lg="8-1"/>
+  </refersToLgs>
+
+  <stem>
+    <text xml:lang="de">Welche ZWEI Aussagen zum Ressourcenbedarf von KI-Systemen treffen zu?</text>
+    <text xml:lang="en">Which TWO statements about the resource demand of AI systems are correct?</text>
+  </stem>
+
+  <pickOptions>
+    <option distractor="distractor" identifier="A">
+      <text xml:lang="de">Da das Training einmalig anfällt, kann es bei der Bewertung eines Modells über den Lebenszyklus außer Acht gelassen werden.</text>
+      <text xml:lang="en">As training happens only once, it can be left out when assessing a model over its life cycle.</text>
+    </option>
+    <option correct="correct" identifier="B">
+      <text xml:lang="de">Bei breit genutzten Modellen ist die Inferenz der wichtigste Hebel, weil sie über die Lebensdauer meist mehr Ressourcen benötigt als das Training.</text>
+      <text xml:lang="en">For widely used models, inference is the most important lever because over the lifetime it usually needs more resources than training.</text>
+    </option>
+    <option distractor="distractor" identifier="C">
+      <text xml:lang="de">Embodied Carbon bezeichnet das CO₂, das während des Trainings in den Gewichten des Modells gespeichert wird.</text>
+      <text xml:lang="en">Embodied carbon is the CO₂ that is stored in the model weights during training.</text>
+    </option>
+    <option correct="correct" identifier="D">
+      <text xml:lang="de">Ein kurzes erzeugtes Video benötigt pro Anfrage um Größenordnungen mehr Energie als eine Textantwort.</text>
+      <text xml:lang="en">A short generated video needs orders of magnitude more energy per request than a text answer.</text>
+    </option>
+    <option distractor="distractor" identifier="E">
+      <text xml:lang="de">Die Herstellung der Beschleuniger-Hardware fällt bei KI-Systemen kaum ins Gewicht, weil die GPUs wegen der hohen Auslastung schnell abgeschrieben sind.</text>
+      <text xml:lang="en">Manufacturing the accelerator hardware hardly matters for AI systems because the GPUs are written off quickly due to their high utilization.</text>
+    </option>
+  </pickOptions>
+
+  <explanation>
+    <text xml:lang="de">Bei breit genutzten Modellen überwiegt über die Lebensdauer die Inferenz, und ein kurzes Video braucht etwa 1 kWh gegenüber etwa 0,3 Wh für eine Textantwort. Embodied Carbon sind die Emissionen aus der Herstellung der Hardware; bei KI-Beschleunigern sind sie erheblich.</text>
+    <text xml:lang="en">For widely used models, inference outweighs training over the lifetime, and a short video needs about 1 kWh compared to about 0.3 Wh for a text answer. Embodied carbon is the emissions from manufacturing the hardware; for AI accelerators they are considerable.</text>
+  </explanation>
+
+</pickQuestion>

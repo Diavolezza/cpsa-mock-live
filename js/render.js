@@ -182,6 +182,12 @@ export function answerStats(q, answers) {
   return stats;
 }
 
+// Short explanation of the solution (shown after the reveal), if the question has one.
+export function explanation(q, lang) {
+  const text = q.explanation?.[lang];
+  return text ? h('p.explanation', h('strong', t(lang).explanation), ' ', text) : null;
+}
+
 export function legend(lang) {
   const L = t(lang);
   return h('div.legend',

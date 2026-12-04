@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<categoryQuestion xmlns="https://www.isaqb.org/ns/exam/foundation/v1" id="GREEN-07" points="2">
+
+  <refersToLgs>
+    <lg curriculumVersion="2027.1" lg="7-4"/>
+    <lg curriculumVersion="2027.1" lg="7-5"/>
+  </refersToLgs>
+
+  <stem>
+    <text xml:lang="de">Betriebsdaten eines Logistiksystems: Das ETA-Modell erhält nur zwischen 6 und 20 Uhr Anfragen, der Chat-Assistent 3.000 Anfragen pro Tag. Welche der folgenden Situationen sind betriebliche Antipatterns in Bezug auf Energie- und CO₂-Emissionseffizienz und welche nicht?</text>
+    <text xml:lang="en">Operating data of a logistics system: the ETA model only receives requests between 6 am and 8 pm, the chat assistant receives 3,000 requests per day. Which of the following situations are operational anti-patterns regarding energy and carbon efficiency, and which are not?</text>
+  </stem>
+
+  <categoryStatements>
+    <categories>
+      <category label="a">
+        <text xml:lang="de">Antipattern</text>
+        <text xml:lang="en">Anti-pattern</text>
+      </category>
+      <category label="b">
+        <text xml:lang="de">Kein Antipattern</text>
+        <text xml:lang="en">Not an anti-pattern</text>
+      </category>
+    </categories>
+    <statements>
+      <statement correctCategory="b" identifier="A">
+        <text xml:lang="de">Der Tracking-Service skaliert automatisch zwischen 2 und 6 Instanzen.</text>
+        <text xml:lang="en">The tracking service scales automatically between 2 and 6 instances.</text>
+      </statement>
+      <statement correctCategory="a" identifier="B">
+        <text xml:lang="de">Version 1 des ETA-Modells belegt weiterhin eine GPU, obwohl seit drei Monaten alle Anfragen an Version 2 gehen.</text>
+        <text xml:lang="en">Version 1 of the ETA model still occupies a GPU, although all requests have gone to version 2 for three months.</text>
+      </statement>
+      <statement correctCategory="b" identifier="C">
+        <text xml:lang="de">Der Chat-Assistent nutzt die Modell-API eines Anbieters, statt ein offenes Modell auf eigenen GPUs zu betreiben.</text>
+        <text xml:lang="en">The chat assistant uses a provider's model API instead of running an open model on its own GPUs.</text>
+      </statement>
+      <statement correctCategory="a" identifier="D">
+        <text xml:lang="de">Die zwei GPUs für das ETA-Modell sind rund um die Uhr reserviert und im Mittel zu 8 % ausgelastet.</text>
+        <text xml:lang="en">The two GPUs for the ETA model are reserved around the clock and on average 8 % utilized.</text>
+      </statement>
+      <statement correctCategory="a" identifier="E">
+        <text xml:lang="de">Die Routenberechnung startet fest um 0 Uhr, obwohl sie zwischen 20 und 5 Uhr laufen darf und die CO₂-Intensität um 2 Uhr deutlich niedriger ist.</text>
+        <text xml:lang="en">The route calculation always starts at midnight, although it may run between 8 pm and 5 am and the carbon intensity is much lower at 2 am.</text>
+      </statement>
+    </statements>
+  </categoryStatements>
+
+  <explanation>
+    <text xml:lang="de">Ungenutzte Deployments, dauerhaft reservierte und kaum ausgelastete GPUs sowie eine feste Startzeit trotz Spielraum für Time Shifting sind typische Antipatterns. Autoscaling ist effizient, ebenso die Modell-API, weil eigene GPUs bei 3.000 Anfragen pro Tag die meiste Zeit leer liefen.</text>
+    <text xml:lang="en">Unused deployments, GPUs that are permanently reserved but hardly used, and a fixed start time despite room for time shifting are typical anti-patterns. Autoscaling is efficient, and so is the model API, because own GPUs would be idle most of the time with 3,000 requests per day.</text>
+  </explanation>
+
+</categoryQuestion>

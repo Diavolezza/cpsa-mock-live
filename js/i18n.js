@@ -49,6 +49,7 @@ const T = {
     savePdf: 'Als PDF speichern',
     savePdfHint: 'Öffnet den Druckdialog; dort „Als PDF sichern“ bzw. „Als PDF speichern“ wählen.',
     selfTest: 'Dies ist ein Selbsttest. Ihre Antworten sind anonym.',
+    explanation: 'Begründung:',
     // trainer
     trainerTitle: 'Trainer-Ansicht',
     loginGithub: 'Mit GitHub anmelden',
@@ -148,6 +149,7 @@ const T = {
     savePdf: 'Save as PDF',
     savePdfHint: 'Opens the print dialog; choose “Save as PDF” there.',
     selfTest: 'This is a self-test. Your answers are anonymous.',
+    explanation: 'Explanation:',
     trainerTitle: 'Trainer view',
     loginGithub: 'Sign in with GitHub',
     logout: 'Sign out',
