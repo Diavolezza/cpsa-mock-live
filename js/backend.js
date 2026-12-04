@@ -7,9 +7,9 @@ const params = new URLSearchParams(location.search);
 // ?emu=1: local Firebase emulators (development and automated tests)
 const EMU_CONFIG = {
   apiKey: 'demo-key',
-  authDomain: 'demo-cpsaf.firebaseapp.com',
-  databaseURL: 'https://demo-cpsaf-default-rtdb.firebaseio.com',
-  projectId: 'demo-cpsaf',
+  authDomain: 'demo-cpsa.firebaseapp.com',
+  databaseURL: 'https://demo-cpsa-default-rtdb.firebaseio.com',
+  projectId: 'demo-cpsa',
 };
 const config = params.has('emu') ? EMU_CONFIG : firebaseConfig;
 

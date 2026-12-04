@@ -1,13 +1,13 @@
 {
-  "name": "cpsaf-mock-live",
+  "name": "cpsa-mock-live",
   "private": true,
   "type": "module",
   "description": "Live mock exam for iSAQB CPSA examinations (German/English), questions in the iSAQB XML format",
   "scripts": {
     "test": "node --test test/scoring.test.js test/catalog.test.js",
-    "test:rules": "firebase emulators:exec --only database --project demo-cpsaf \"node --test test/rules.test.js\"",
+    "test:rules": "firebase emulators:exec --only database --project demo-cpsa \"node --test test/rules.test.js\"",
     "serve": "python3 -m http.server 8000",
-    "test:e2e": "firebase emulators:exec --only auth,database --project demo-cpsaf \"node test/e2e-firebase.js\"",
+    "test:e2e": "firebase emulators:exec --only auth,database --project demo-cpsa \"node test/e2e-firebase.js\"",
     "test:schema": "curl -sfL https://raw.githubusercontent.com/isaqb-org/foundation-exam-questions/mock-2026.2/exam.rng -o exam.rng && xmllint --noout --relaxng exam.rng exams/*/*.xml"
   },
   "devDependencies": {
