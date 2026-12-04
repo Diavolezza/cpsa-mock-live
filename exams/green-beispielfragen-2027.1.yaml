@@ -1,0 +1,256 @@
+# Fragenkatalog / question catalogue
+# type: A = Einfachauswahl (single choice), P = Mehrfachauswahl (pick n), K = zeilenweise Zuordnung (two categories per row)
+# A/P: options[].correct: true marks the correct answers; P: pick = number of answers to choose
+# K:   categories = the two column labels; rows[].answer = index of the correct column (0 or 1)
+# lz:  Lernziel im Curriculum GREEN 2027.1 / learning goal in the GREEN curriculum 2027.1
+title:
+  de: iSAQB® GREEN – Beispielfragen (Release 2027.1)
+  en: iSAQB® GREEN – Sample Questions (Release 2027.1)
+version: '2027.1'
+source:
+  de: 'Entwurf: Beispielfragen zum Advanced-Level-Modul GREEN „Green Software mit ressourceneffizienter KI“, Release 2027.1. Nicht vom iSAQB freigegeben, nur zur Übung.'
+  en: 'Draft: sample questions for the Advanced Level module GREEN “Green Software with Resource-Efficient AI”, release 2027.1. Not approved by iSAQB, for practice only.'
+passPercent: 60
+questions:
+- id: GREEN-01
+  lz: LZ 1-4
+  type: A
+  points: 1
+  text:
+    de: Ein Team lässt die wöchentliche Neuberechnung eines Empfehlungsmodells nicht mehr zu einer festen Uhrzeit laufen, sondern in Stunden mit einem hohen Anteil an Wind- und Solarstrom im Netz. Die benötigte Energiemenge bleibt gleich. Welchem Handlungsfeld ist diese Maßnahme zuzuordnen?
+    en: A team no longer runs the weekly recalculation of a recommendation model at a fixed time. Instead, it runs in hours with a high share of wind and solar power in the grid. The amount of energy needed stays the same. Which area of action does this measure belong to?
+  options:
+  - de: Energieeffizienz
+    en: Energy efficiency
+  - de: Hardwareeffizienz
+    en: Hardware efficiency
+  - de: CO₂-Emissionseffizienz
+    en: Carbon efficiency
+    correct: true
+  - de: Keinem – die Maßnahme spart kein CO₂, weil die Energiemenge gleich bleibt.
+    en: None – the measure does not save any CO₂ because the amount of energy stays the same.
+- id: GREEN-02
+  lz: LZ 2-1
+  type: A
+  points: 1
+  text:
+    de: Welche Aussage zu Angaben über den Energieverbrauch von KI-Modellen mit allgemeinem Verwendungszweck (GPAI) nach dem EU AI Act trifft zu?
+    en: Which statement about information on the energy consumption of general-purpose AI models (GPAI) under the EU AI Act is correct?
+  options:
+  - de: Anbieter müssen den Energieverbrauch jeder einzelnen Anfrage in der API-Antwort an die Nutzer:innen mitliefern.
+    en: Providers must include the energy consumption of each single request in the API response to the users.
+  - de: Anbieter müssen den bekannten oder geschätzten Energieverbrauch des Modells dokumentieren; an Nutzer:innen weitergeben müssen sie ihn nicht.
+    en: Providers must document the known or estimated energy consumption of the model; they do not have to pass it on to users.
+    correct: true
+  - de: Anbieter müssen den Energieverbrauch des Trainings und der Inferenz pro Anfrage öffentlich auf ihrer Website ausweisen.
+    en: Providers must publish the energy consumption of training and of inference per request on their website.
+  - de: Anbieter müssen Angaben zum Energieverbrauch nur für KI-Systeme mit hohem Risiko machen, nicht für GPAI-Modelle.
+    en: Providers must give information on energy consumption only for high-risk AI systems, not for GPAI models.
+- id: GREEN-03
+  lz: LZ 2-2
+  type: K
+  points: 2
+  text:
+    de: Ein Unternehmen betreibt ein eigenes Rechenzentrum und bezieht den Strom dafür vom örtlichen Energieversorger. Ordnen Sie die folgenden Emissionen im Zusammenhang mit KI dem Scope 2 oder dem Scope 3 des Greenhouse Gas Protocols zu.
+    en: A company runs its own data center and buys the electricity for it from the local energy supplier. Assign the following AI-related emissions to Scope 2 or Scope 3 of the Greenhouse Gas Protocol.
+  categories:
+    de:
+    - Scope 2
+    - Scope 3
+    en:
+    - Scope 2
+    - Scope 3
+  rows:
+  - de: Strom für die GPU-Server im eigenen Rechenzentrum, auf denen ein Open-Weights-Modell betrieben wird
+    en: Electricity for the GPU servers in the company's own data center that run an open-weights model
+    answer: 0
+  - de: Strom für die Kühlung des eigenen Rechenzentrums
+    en: Electricity for cooling the company's own data center
+    answer: 0
+  - de: Nutzung der Modell-API eines externen Anbieters in der eigenen Anwendung
+    en: Use of an external provider's model API in the company's own application
+    answer: 1
+  - de: KI-Coding-Assistenten, die das Entwicklungsteam als SaaS-Dienst nutzt
+    en: AI coding assistants that the development team uses as a SaaS service
+    answer: 1
+  - de: Herstellung der GPU-Server, die das Unternehmen für das eigene Rechenzentrum gekauft hat
+    en: Manufacturing of the GPU servers that the company bought for its own data center
+    answer: 1
+- id: GREEN-04
+  lz: LZ 3-1
+  type: K
+  points: 2
+  text:
+    de: Für eine Funktion, die Support-Tickets mit einem Sprachmodell zusammenfasst, sollen Qualitätsszenarien zur Energieeffizienz formuliert werden. Welche der folgenden Formulierungen sind als Qualitätsszenario geeignet und welche nicht?
+    en: A function uses a language model to summarize support tickets. You want to write quality scenarios for its energy efficiency. Which of the following statements are suitable as a quality scenario, and which are not?
+  categories:
+    de:
+    - Geeignet
+    - Nicht geeignet
+    en:
+    - Suitable
+    - Not suitable
+  rows:
+  - de: Bei der Zusammenfassung eines Tickets mit bis zu 2.000 Wörtern werden im Normalbetrieb höchstens 3.000 Token (Eingabe und Ausgabe) verbraucht.
+    en: In normal operation, summarizing a ticket of up to 2,000 words uses at most 3,000 tokens (input and output).
+    answer: 0
+  - de: Bei 10.000 Zusammenfassungen pro Tag im Normalbetrieb liegt der geschätzte Energiebedarf der Funktion unter 5 kWh pro Tag.
+    en: With 10,000 summaries per day in normal operation, the estimated energy demand of the function is below 5 kWh per day.
+    answer: 0
+  - de: Die Zusammenfassung soll möglichst energiesparend erfolgen.
+    en: The summary should be created in a way that saves as much energy as possible.
+    answer: 1
+  - de: Für die Zusammenfassungen wird das neueste verfügbare Modell des Anbieters eingesetzt.
+    en: The newest available model of the provider is used for the summaries.
+    answer: 1
+- id: GREEN-05
+  lz: LZ 4-5
+  type: A
+  points: 1
+  text:
+    de: 'Für die automatische Prüfung eingehender Rechnungen vergleichen Sie zwei Sprachmodelle mit gleicher Ergebnisqualität. Modell A benötigt geschätzt 0,3 Wh pro Anfrage und im Mittel 2 Anfragen pro geprüfter Rechnung. Modell B benötigt geschätzt 0,1 Wh pro Anfrage, wegen Rückfragen und Korrekturläufen aber im Mittel 8 Anfragen pro geprüfter Rechnung. Welche Aussage trifft zu?'
+    en: 'You compare two language models with the same quality of results for the automatic checking of incoming invoices. Model A needs an estimated 0.3 Wh per request and on average 2 requests per checked invoice. Model B needs an estimated 0.1 Wh per request, but because of follow-up questions and correction runs it needs on average 8 requests per checked invoice. Which statement is correct?'
+  options:
+  - de: Modell B ist effizienter, weil es pro Anfrage nur ein Drittel der Energie benötigt.
+    en: Model B is more efficient because it needs only a third of the energy per request.
+  - de: Modell A ist effizienter, weil es pro geprüfter Rechnung weniger Energie benötigt.
+    en: Model A is more efficient because it needs less energy per checked invoice.
+    correct: true
+  - de: Beide Modelle sind gleich effizient, weil die Ergebnisqualität gleich ist.
+    en: Both models are equally efficient because the quality of results is the same.
+  - de: Ein Vergleich ist erst möglich, wenn der Energiebedarf für das Training beider Modelle bekannt ist.
+    en: A comparison is only possible once the energy needed to train both models is known.
+- id: GREEN-06
+  lz: LZ 6-5, LZ 5-4
+  type: K
+  points: 2
+  text:
+    de: Ein Coding Agent hat bei der Analyse eines bestehenden Systems viele feingranulare REST-Aufrufe zwischen zwei Services als energierelevante Schwachstelle gemeldet und schlägt vor, sie zu einem gebündelten Aufruf zusammenzufassen. Welche Aussagen zum weiteren Vorgehen treffen zu und welche nicht?
+    en: While analyzing an existing system, a coding agent reported many fine-grained REST calls between two services as an energy-related weakness. It suggests combining them into one bundled call. Which statements about the next steps are correct, and which are not?
+  categories:
+    de:
+    - Trifft zu
+    - Trifft nicht zu
+    en:
+    - Correct
+    - Not correct
+  rows:
+  - de: Die Einschätzung des Agenten ist eine Hypothese, die durch eine Vorher-nachher-Messung zu bestätigen ist.
+    en: The agent's assessment is a hypothesis that needs to be confirmed by a before-and-after measurement.
+    answer: 0
+  - de: Das Team kann die Vorher-nachher-Messung als Abnahmekriterium für solche Optimierungen festlegen.
+    en: The team can define the before-and-after measurement as an acceptance criterion for such optimizations.
+    answer: 0
+  - de: Eine geringere Zahl von Aufrufen wirkt sich in der Regel positiv auf die Energieeffizienz aus.
+    en: A lower number of calls usually has a positive effect on energy efficiency.
+    answer: 0
+  - de: Da der Vorschlag von einem KI-Werkzeug stammt, kann er ohne weitere Prüfung als Architekturentscheidung übernommen werden.
+    en: Because the suggestion comes from an AI tool, it can be adopted as an architecture decision without further checks.
+    answer: 1
+  - de: Die Verantwortung für die Architekturentscheidung liegt beim Anbieter des Coding Agents.
+    en: The responsibility for the architecture decision lies with the provider of the coding agent.
+    answer: 1
+- id: GREEN-07
+  lz: LZ 7-4, LZ 7-5
+  type: K
+  points: 2
+  text:
+    de: Welche der folgenden Situationen beim Betrieb von KI-Funktionen sind Antipatterns in Bezug auf Energie- und CO₂-Emissionseffizienz und welche nicht?
+    en: Which of the following situations in the operation of AI functions are anti-patterns regarding energy and carbon efficiency, and which are not?
+  categories:
+    de:
+    - Antipattern
+    - Kein Antipattern
+    en:
+    - Anti-pattern
+    - Not an anti-pattern
+  rows:
+  - de: GPU-Kapazität ist dauerhaft reserviert und im Mittel zu etwa 10 % ausgelastet.
+    en: GPU capacity is permanently reserved and on average only about 10 % utilized.
+    answer: 0
+  - de: Ein Modell-Deployment aus einem abgeschlossenen Pilotprojekt läuft weiter, obwohl keine Anfragen mehr eingehen.
+    en: A model deployment from a finished pilot project keeps running although no requests come in any more.
+    answer: 0
+  - de: Nächtliche Batch-Auswertungen ohne feste Frist laufen in den Stunden mit dem emissionsärmsten Strommix.
+    en: Nightly batch analyses without a fixed deadline run in the hours with the lowest-carbon electricity mix.
+    answer: 1
+  - de: Die Inferenz läuft in einer Region mit emissionsarmer Energieversorgung, welche die Latenzanforderungen erfüllt.
+    en: Inference runs in a region with low-carbon energy supply that meets the latency requirements.
+    answer: 1
+- id: GREEN-08
+  lz: LZ 8-1
+  type: P
+  points: 1
+  pick: 2
+  text:
+    de: Welche ZWEI Aussagen zum Ressourcenbedarf von KI-Systemen über den Lebenszyklus treffen zu?
+    en: Which TWO statements about the resource demand of AI systems over their life cycle are correct?
+  options:
+  - de: Bei breit genutzten Modellen benötigt die Inferenz über die Lebensdauer meist mehr Ressourcen als das Training.
+    en: For widely used models, inference over the lifetime usually needs more resources than training.
+    correct: true
+  - de: Zum Embodied Carbon eines KI-Systems gehören die Emissionen aus der Herstellung der Beschleuniger-Hardware.
+    en: The embodied carbon of an AI system includes the emissions from manufacturing the accelerator hardware.
+    correct: true
+  - de: Der Ressourcenbedarf entsteht fast ausschließlich im Training; die Inferenz ist vernachlässigbar.
+    en: The resource demand comes almost entirely from training; inference is negligible.
+  - de: Bild- und Videoerzeugung benötigen pro Anfrage typischerweise weniger Energie als Textgenerierung.
+    en: Image and video generation typically need less energy per request than text generation.
+  - de: Embodied Carbon bezeichnet das CO₂, das während des Trainings in den Gewichten des Modells gespeichert wird.
+    en: Embodied carbon is the CO₂ that is stored in the model weights during training.
+- id: GREEN-09
+  lz: LZ 8-2
+  type: P
+  points: 2
+  pick: 4
+  text:
+    de: Sie entwerfen einen Kundenservice-Assistenten auf Basis eines Sprachmodells. Ein großer Teil der Anfragen wiederholt sich (z. B. Öffnungszeiten, Lieferstatus). Welche VIER Maßnahmen senken den Energiebedarf der Inferenz bei vergleichbarer Antwortqualität?
+    en: You are designing a customer service assistant based on a language model. Many requests are repeated (e.g. opening hours, delivery status). Which FOUR measures reduce the energy demand of inference with comparable answer quality?
+  options:
+  - de: Semantisches Caching, sodass ähnliche Anfragen aus dem Cache beantwortet werden
+    en: Semantic caching, so that similar requests are answered from the cache
+    correct: true
+  - de: 'Modell-Kaskade: ein kleines Modell zuerst, ein großes Modell nur bei Bedarf'
+    en: 'Model cascade: a small model first, a large model only when needed'
+    correct: true
+  - de: Den Lieferstatus über eine klassische Abfrage im Backend ermitteln statt über das Sprachmodell
+    en: Getting the delivery status with a classic query in the backend instead of using the language model
+    correct: true
+  - de: Retrieval-Augmented Generation mit gezielt abgerufenen Abschnitten statt des gesamten Handbuchs in jedem Prompt
+    en: Retrieval-augmented generation with selected sections instead of the full manual in every prompt
+    correct: true
+  - de: Reasoning für alle Anfragen standardmäßig einschalten, um Rückfragen zu vermeiden
+    en: Turning on reasoning by default for all requests to avoid follow-up questions
+  - de: Das Modell jeden Monat mit den neuesten Chatverläufen von Grund auf neu trainieren
+    en: Retraining the model from scratch every month with the latest chat histories
+  - de: Das Kontextfenster voll ausnutzen, sodass alle bisherigen Gespräche der Kundin oder des Kunden im Kontext stehen
+    en: Using the full context window so that all previous conversations of the customer are in the context
+- id: GREEN-10
+  lz: LZ 9-5
+  type: P
+  points: 2
+  pick: 4
+  text:
+    de: Ihr Entwicklungsteam setzt Coding Agents ein. Sie sollen Rahmenbedingungen festlegen, die den Ressourcenverbrauch senken, ohne das Ergebnis zu verschlechtern. Welche VIER Maßnahmen sind dafür geeignet?
+    en: Your development team uses coding agents. You are asked to set up rules that reduce resource consumption without making the results worse. Which FOUR measures are suitable?
+  options:
+  - de: Das kleinste ausreichende Modell als Standard festlegen; größere Modelle und Reasoning nur bei Bedarf
+    en: Making the smallest sufficient model the default; larger models and reasoning only when needed
+    correct: true
+  - de: Projektanweisungen schlank halten und nur die benötigten Werkzeuge anbinden
+    en: Keeping project instructions short and connecting only the tools that are needed
+    correct: true
+  - de: Aktuelle Architekturdokumentation als Kontext für die Agenten bereitstellen
+    en: Providing up-to-date architecture documentation as context for the agents
+    correct: true
+  - de: Token und Kosten je Team und je erledigter Aufgabe erfassen
+    en: Tracking tokens and costs per team and per completed task
+    correct: true
+  - de: Umbenennungen über das ganze Projekt vom Agenten durchführen lassen statt mit der Refactoring-Funktion der IDE
+    en: Letting the agent do project-wide renamings instead of using the refactoring function of the IDE
+  - de: Bei jeder Aufgabe das gesamte Repository in den Kontext laden, damit keine Information fehlt
+    en: Loading the whole repository into the context for every task so that no information is missing
+  - de: Standardmäßig mehrere Agenten parallel dieselbe Aufgabe lösen lassen und das beste Ergebnis übernehmen
+    en: By default, letting several agents solve the same task in parallel and taking the best result
+  - de: In die Projektanweisungen schreiben, dass Strom teuer ist, damit die Agenten sparsamer arbeiten
+    en: Writing in the project instructions that electricity is expensive, so that the agents work more economically
