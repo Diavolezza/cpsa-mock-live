@@ -26,6 +26,12 @@ test('the CPSA-F mock exam has 38 questions and 52 points', () => {
   assert.equal(cat.questions.reduce((s, q) => s + q.points, 0), 52);
 });
 
+test('the GREEN sample questions have 10 questions and 16 points', () => {
+  const cat = parseCatalog(readFileSync(new URL('green-beispielfragen-2027.1.yaml', dir), 'utf8'));
+  assert.equal(cat.questions.length, 10);
+  assert.equal(cat.questions.reduce((s, q) => s + q.points, 0), 16);
+});
+
 test('validation finds errors', () => {
   const bad = { questions: [{ id: 'x', type: 'P', points: 1, pick: 2, text: { de: 'a', en: 'b' }, options: [{ de: 'a', en: 'a', correct: true }, { de: 'b', en: 'b' }] }] };
   assert.equal(validateCatalog(bad).length, 1);
