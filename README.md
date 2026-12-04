@@ -1,6 +1,8 @@
-# CPSA-F Probeklausur live / CPSA-F mock exam live
+# CPSA Probeklausur live / CPSA mock exam live
 
-Web-Anwendung, mit der eine Gruppe die iSAQB-CPSA-F-Beispielprüfung gemeinsam durchgeht – auf Deutsch oder Englisch.
+Web-Anwendung, mit der eine Gruppe eine iSAQB-Beispielprüfung gemeinsam durchgeht – auf Deutsch oder Englisch. Enthalten sind die Beispielprüfung zum Foundation Level (CPSA-F) und Beispielfragen zum Advanced-Level-Modul GREEN.
+
+Adresse: <https://diavolezza.github.io/cpsa-mock-live/trainer.html>
 
 - **Teilnehmende** (Handy oder Laptop) öffnen den Link oder scannen den QR-Code, beantworten die aktuelle Frage und geben sie ab. Nach der Auflösung sehen sie die richtige Lösung neben ihrer Antwort und ihre Punkte; am Ende ihr Gesamtergebnis. Kein Konto, keine Namen.
 - **Trainer** (Beamer) starten die Sitzung, sehen die Frage und wie viele abgegeben haben, lösen auf (mit Verteilung der Antworten), schalten weiter, überspringen Fragen, machen Pause. Am Ende gibt es eine anonyme Auswertung.
@@ -70,20 +72,20 @@ Die Fragen liegen im XML-Format des iSAQB: <https://github.com/isaqb-org/foundat
    - **Anonym** aktivieren.
    - **GitHub** aktivieren. Firebase zeigt eine **Callback-URL** (`https://<projekt>.firebaseapp.com/__/auth/handler`) – kopieren, Fenster offen lassen.
 5. **Authentication → Einstellungen → Autorisierte Domains**: `diavolezza.github.io` hinzufügen.
-6. **Projekteinstellungen (Zahnrad) → Allgemein → Meine Apps → Web-App hinzufügen** (`</>`), Name z. B. „cpsaf-mock-live“, ohne Hosting. Das angezeigte `firebaseConfig`-Objekt in `js/config.js` eintragen (statt `null`).
+6. **Projekteinstellungen (Zahnrad) → Allgemein → Meine Apps → Web-App hinzufügen** (`</>`), Name z. B. „cpsa-mock-live“, ohne Hosting. Das angezeigte `firebaseConfig`-Objekt in `js/config.js` eintragen (statt `null`). Das Firebase-Projekt dieser Installation heißt noch `cpsaf-mock-live`; Projekt-IDs lassen sich nicht umbenennen.
 
 ### 2. GitHub-OAuth-App (für die Trainer-Anmeldung)
 
 1. GitHub → **Settings → Developer settings → OAuth Apps → New OAuth App**
-   - Application name: `CPSA-F Probeklausur`
-   - Homepage URL: `https://diavolezza.github.io/cpsaf-mock-live/`
+   - Application name: `CPSA Probeklausur`
+   - Homepage URL: `https://diavolezza.github.io/cpsa-mock-live/`
    - Authorization callback URL: die Callback-URL aus Schritt 1.4
 2. **Register application**, dann **Generate a new client secret**.
 3. Client ID und Client Secret in Firebase beim GitHub-Anbieter eintragen → **Speichern**.
 
 ### 3. Erster Admin
 
-1. `https://diavolezza.github.io/cpsaf-mock-live/trainer.html` öffnen, **Mit GitHub anmelden**. Die Seite meldet „noch nicht freigeschaltet“ – dabei entsteht ein Eintrag unter `trainerRequests/<uid>`.
+1. `https://diavolezza.github.io/cpsa-mock-live/trainer.html` öffnen, **Mit GitHub anmelden**. Die Seite meldet „noch nicht freigeschaltet“ – dabei entsteht ein Eintrag unter `trainerRequests/<uid>`.
 2. Firebase-Konsole → Realtime Database → **Daten**: die `<uid>` aus `trainerRequests` kopieren und anlegen:
    - `admins/<uid>` = `true`
    - `trainers/<uid>` → `name` = Ihr Name, `login` = GitHub-Name
@@ -104,7 +106,7 @@ npm run test:rules   # Zugriffsregeln gegen den Firebase-Emulator (braucht Java)
 npm run serve        # http://localhost:8000/trainer.html?demo=1
 ```
 
-Mit `?emu=1` verbindet sich die Seite mit lokalen Firebase-Emulatoren (`npx firebase emulators:start --project demo-cpsaf`). Die GitHub Action `Tests` führt alle Testsätze bei jedem Push aus.
+Mit `?emu=1` verbindet sich die Seite mit lokalen Firebase-Emulatoren (`npx firebase emulators:start --project demo-cpsa`). Die GitHub Action `Tests` führt alle Testsätze bei jedem Push aus.
 
 ## Quelle
 

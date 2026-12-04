@@ -14,7 +14,7 @@ const answer = (a) => ({ a, t: serverTimestamp() });
 
 before(async () => {
   env = await initializeTestEnvironment({
-    projectId: 'demo-cpsaf',
+    projectId: 'demo-cpsa',
     database: { rules: readFileSync(new URL('../database.rules.json', import.meta.url), 'utf8'), host: '127.0.0.1', port: 9000 },
   });
 });

@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 const ROOT = new URL('..', import.meta.url).pathname;
 const PORT = 8765;
 const DB = 'http://127.0.0.1:9000';
-const NS = 'demo-cpsaf-default-rtdb';
+const NS = 'demo-cpsa-default-rtdb';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.xml': 'application/xml' };
 
 const server = createServer(async (req, res) => {

@@ -8,7 +8,7 @@ const num = (lang, n) => NUM[lang][n] ?? String(n);
 
 const T = {
   de: {
-    appTitle: 'CPSA-F Probeklausur',
+    appTitle: 'CPSA Probeklausur',
     joinTitle: 'Probeklausur beitreten',
     joinCodeLabel: 'Sitzungscode',
     joinButton: 'Beitreten',
@@ -108,7 +108,7 @@ const T = {
     noResults: 'Keine Abgaben.',
   },
   en: {
-    appTitle: 'CPSA-F Mock Exam',
+    appTitle: 'CPSA Mock Exam',
     joinTitle: 'Join the mock exam',
     joinCodeLabel: 'Session code',
     joinButton: 'Join',
